@@ -55,7 +55,4 @@
 
     <!-- Boolean to enable stk functionality on Samsung phones -->
     <bool name="config_samsung_stk">true</bool>
-    <!-- MAX77693 DeskDock connects the analog LINEOUT2 path. -->
-    <string name="config_legacyDockStatePath" translatable="false">/sys/devices/virtual/switch/dock/state</string>
-    <integer name="config_legacyDockDeskState">3</integer>
 </resources>

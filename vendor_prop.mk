@@ -21,3 +21,6 @@ PRODUCT_PROPERTY_OVERRIDES += \
 	vendor.rild.libpath=/vendor/lib/libsecril-shim.so \
     ro.ril.telephony.mqanelements=5 \
 	ro.ril.telephony.nstrings=4
+
+# Samsung call audio uses narrowband SCO.
+PRODUCT_VENDOR_PROPERTIES += bluetooth.hfp.wbs.supported=false

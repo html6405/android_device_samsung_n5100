@@ -27,9 +27,16 @@ DEVICE_MANIFEST_FILE := $(LOCAL_PATH)/manifest.xml
 
 # RIL
 PRODUCT_PACKAGES += \
-	libsecril-shim
+	libsecril-shim \
+	n5100_libsec_ril_compat
 
-$(call inherit-product-if-exists, vendor/samsung/n5100/n5100-vendor-blobs.mk)
+# Apply the libcutils ABI fix at build time without modifying the vendor tree.
+ifneq ($(wildcard vendor/samsung/n5100/n5100-vendor-blobs.mk),)
+include vendor/samsung/n5100/n5100-vendor-blobs.mk
+PRODUCT_COPY_FILES := $(filter-out %:vendor/lib/libsec-ril.so,$(PRODUCT_COPY_FILES))
+PRODUCT_COPY_FILES := $(filter-out %:vendor/bin/gpsd,$(PRODUCT_COPY_FILES))
+LOCAL_PATH := device/samsung/n5100
+endif
 
 # Vendor properties
 -include $(LOCAL_PATH)/vendor_prop.mk

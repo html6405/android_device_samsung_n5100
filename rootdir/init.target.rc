@@ -5,7 +5,7 @@ on init
 ############################
 
 # Missing symbols
-    export LD_SHIM_LIBS /vendor/lib/libsec-ril.so|libsamsung_symbols.so:/vendor/bin/gpsd|libsamsung_symbols.so
+    export LD_SHIM_LIBS /vendor/lib/libsec-ril.so|libsamsung_symbols.so:/vendor/bin/kona-gps/gpsd|libsamsung_symbols.so
 
 # Vibetonz
     export VIBE_PIPE_PATH /dev/pipes
@@ -357,7 +357,7 @@ service vendor.geomagneticd /vendor/bin/geomagneticd
     group system input
     seclabel u:r:geomagneticd:s0
 
-service vendor.gpsd /vendor/bin/gpsd -c /vendor/etc/gps.xml
+service vendor.gpsd /vendor/bin/kona-gps/gpsd -c /vendor/etc/gps.xml
     class main
     user gps
     group system inet net_raw

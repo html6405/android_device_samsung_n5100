@@ -23,10 +23,9 @@ PRODUCT_BRAND := samsung
 PRODUCT_MODEL := GT-N5100
 PRODUCT_MANUFACTURER := samsung
 
-# Set build fingerprint / ID / Product Name ect.
+# Preserve the stock product identity in the build properties.
 PRODUCT_BUILD_PROP_OVERRIDES += \
-		PRODUCT_NAME=kona3gxx \
-		TARGET_DEVICE=kona3g \
-		PRIVATE_BUILD_DESC="kona3gxx-user 4.4.2 KOT49H N5100XXSDQA2 release-keys"
-
-BUILD_FINGERPRINT := samsung/kona3gxx/kona3g:4.4.2/KOT49H/N5100XXSDQA2:user/release-keys
+    BuildDesc="kona3gxx-user 4.4.2 KOT49H N5100XXSDQA2 release-keys" \
+    BuildFingerprint=samsung/kona3gxx/kona3g:4.4.2/KOT49H/N5100XXSDQA2:user/release-keys \
+    DeviceName=kona3g \
+    DeviceProduct=kona3gxx

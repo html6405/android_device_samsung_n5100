@@ -21,3 +21,9 @@ PRODUCT_PROPERTY_OVERRIDES += \
 	vendor.rild.libpath=/vendor/lib/libsecril-shim.so \
     ro.ril.telephony.mqanelements=5 \
 	ro.ril.telephony.nstrings=4
+
+# Request IPv4 for dual-stack APNs on the legacy Samsung RIL.
+PRODUCT_VENDOR_PROPERTIES += ro.vendor.ril.ipv4_only=true
+
+# Samsung call audio uses narrowband SCO.
+PRODUCT_VENDOR_PROPERTIES += bluetooth.hfp.wbs.supported=false

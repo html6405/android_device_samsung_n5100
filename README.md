@@ -2,7 +2,11 @@
 
 Device tree for **GT-N5100**. See [GitHub releases](https://github.com/html6405/android_device_samsung_n5100/releases) for model-specific ROM downloads, checksums, installation instructions and known issues. Back up your data and verify at least 2 GiB of physical SYSTEM capacity before installing.
 
-USB detection can be delayed after boot. MTP file transfer was verified on the first experimental release, and switching to File transfer may take a second attempt.
+See the [changelog](CHANGELOG.md) for tested changes by build.
+
+USB detection can be delayed after boot. On build `1797840605`, the tablet re-enumerated successfully when switching between charging, PTP, USB tethering and MTP. MTP file transfer was verified on an earlier release.
+
+Legacy TWRP can hang while reading the adopted-storage metadata written by Android. This is tracked as a recovery issue. Keep a backup of data on adopted storage before using recovery.
 
 ## Optional app stores
 

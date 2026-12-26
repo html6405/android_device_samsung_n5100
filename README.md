@@ -2,7 +2,15 @@
 
 Device tree for **GT-N5100**. See [GitHub releases](https://github.com/html6405/android_device_samsung_n5100/releases) for model-specific ROM downloads, checksums, installation instructions and known issues. Back up your data and verify at least 2 GiB of physical SYSTEM capacity before installing.
 
-See the [changelog](CHANGELOG.md) for tested changes by build.
+[Download the December 26 update, build `1797886721`](https://github.com/html6405/android_device_samsung_n5100/releases/tag/23.2-20261226-n5100) or read the [changelog](CHANGELOG.md). The earlier December 21 ZIP has the same build date. Check the incremental number and SHA-256 before flashing.
+
+## Installation and testing
+
+Use a compatible TWRP for GT-N5100. The installer checks the physical SYSTEM partition size. If it is smaller than 2 GiB, check the [supported repartitioning profiles](https://github.com/html6405/exynos4-repartition#device-support) before proceeding. Repartitioning can erase data.
+
+For a fresh install, boot the Vanilla ROM fully once before installing an optional add-on in recovery. For an update from the preceding LineageOS 23.2 build, back up your data, flash the full ZIP without wiping data and reboot. The test tablet kept its installed microG and Play Store files. Check your add-ons after each upgrade.
+
+Build `1797886721` woke by key after nearly 57 minutes with Wi-Fi available on wake. Repeated wake cycles warrant further battery testing. Leave the optional screen-off Wi-Fi control disabled until separately verified.
 
 USB detection can be delayed after boot. On build `1797840605`, the tablet re-enumerated successfully when switching between charging, PTP, USB tethering and MTP. MTP file transfer was verified on an earlier release.
 
